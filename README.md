@@ -106,33 +106,6 @@ SHOW TABLES FROM iceberg.test;
 SELECT COUNT(*) FROM iceberg.test.customer;
 ```
 
-## 架构图
-
-以下是本项目的系统架构示意图：
-
-```mermaid
-graph TB
-    subgraph "客户端"
-        A[Trino CLI/Web UI]
-    end
-    
-    subgraph "服务层"
-        B[Trino]
-        C[Iceberg REST Catalog]
-    end
-    
-    subgraph "存储层"
-        D[MySQL/PostgreSQL]
-        E[MinIO (S3)]
-    end
-    
-    A <-- SQL Query --> B
-    B <-- Catalog API --> C
-    C <-- Metadata --> D
-    B <-- Data Access --> E
-    C <-- Data Access --> E
-```
-
 ## 项目特点
 
 - **易于部署**: 使用 Docker Compose 一键部署整个环境

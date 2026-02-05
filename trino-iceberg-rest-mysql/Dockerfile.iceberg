@@ -1,0 +1,10 @@
+FROM tabulario/iceberg-rest:latest
+
+# 拷贝 MySQL 驱动到容器任意目录
+COPY mysql-connector-java-8.0.33.jar /opt/mysql-connector-java-8.0.33.jar
+
+# 设置工作目录
+WORKDIR /usr/lib/iceberg-rest
+
+# 启动命令加上驱动 classpath
+CMD ["java", "-cp", "iceberg-rest-image-all.jar:/opt/mysql-connector-java-8.0.33.jar", "org.apache.iceberg.rest.RESTCatalogServer"]
